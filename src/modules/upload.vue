@@ -145,6 +145,13 @@ const getFileName = (parmas: any) => {
     } else return '文件'
 }
 
+const getDocumentType = (params: any) => {
+    const fileName = getFileName(params).toLowerCase()
+    if (/\.pdf$/.test(fileName)) return 'pdf'
+    if (/\.docx?$/.test(fileName)) return 'word'
+    return ''
+}
+
 function autoCalcSize(ratio: number = 2) {
     const calc = Math.round(Math.min(props.width, props.height) / ratio);
     return calc > 5 ? calc : 12;
@@ -183,7 +190,26 @@ const uploadStyle = computed(() => ({
                         </template>
                     </el-image>
                     <div class="w-full h-full" :class="$style.uploadFolder" v-else @click="windowOpen(it.path || it.temporaryPath)">
-                        <el-icon :size="autoCalcSize(3)"><Folder /></el-icon>
+                        <svg
+                            v-if="getDocumentType(it.file || it.path)"
+                            :width="autoCalcSize(3)"
+                            :height="autoCalcSize(3)"
+                            viewBox="0 0 48 48"
+                            aria-hidden="true">
+                            <path
+                                :fill="getDocumentType(it.file || it.path) === 'pdf' ? '#E2574C' : '#2B579A'"
+                                d="M9 2h20l10 10v34H9z" />
+                            <path fill="#FFF" fill-opacity=".65" d="M29 2v10h10z" />
+                            <text
+                                x="24"
+                                y="32"
+                                text-anchor="middle"
+                                fill="#FFF"
+                                :font-size="getDocumentType(it.file || it.path) === 'pdf' ? 11 : 18"
+                                font-family="Arial, sans-serif"
+                                font-weight="700">{{ getDocumentType(it.file || it.path) === 'pdf' ? 'PDF' : 'W' }}</text>
+                        </svg>
+                        <el-icon v-else :size="autoCalcSize(3)"><Folder /></el-icon>
                         <div class="w-full ellipsis-2" :class="$style['folder-box']">{{ getFileName(it.file || it.path) }}</div>
                     </div>
                 </div>
