@@ -1,3 +1,4 @@
+import '@/styles/utilities.scss';
 import formkit from '@/formkit.vue';
 import Upload from '@/modules/upload.vue';
 import Uploader from '@/utils/upload.class';

@@ -26,29 +26,3 @@ $breakpoints: (
   &::-webkit-scrollbar-thumb { background: #999999; border-radius: 6px }
   &::-webkit-scrollbar-track { background: transparent }
 }
-
-@for $i from 1 through 5 {
-  @if $i == 1 {
-    .ellipsis {
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      overflow: hidden;
-      word-break: break-all;
-    }
-  } @else {
-    .ellipsis-#{$i} {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: $i;
-      overflow: hidden;
-    }
-  }
-}
-
-.w-full { width: 100%; }
-.h-full { height: 100%; }
-.text-center { text-align: center; }
-.text-red { color: #FC4870; }
-.text-warning { color: #E6A23C; }
-.text-white { color: #FFFFFF; }
-.cursor-pointer { cursor: pointer; }
